@@ -392,6 +392,21 @@
     [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
     [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
+    /* Nút chuyển ngôn ngữ VI / EN */
+    .lang-toggle {
+      width: auto;
+      padding: 0 12px;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-toggle svg {
+      width: 16px;
+      height: 16px;
+    }
+
     .menu-toggle {
       display: none;
     }
@@ -2564,15 +2579,25 @@
       </a>
 
       <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="#gioi-thieu" class="nav-link" data-section="gioi-thieu">Giới thiệu</a>
-        <a href="#kinh-nghiem" class="nav-link" data-section="kinh-nghiem">Kinh nghiệm</a>
-        <a href="#du-an" class="nav-link" data-section="du-an">Dự án</a>
-        <a href="#ky-nang" class="nav-link" data-section="ky-nang">Kỹ năng</a>
-        <a href="#hoc-van" class="nav-link" data-section="hoc-van">Học vấn</a>
-        <a href="#lien-he" class="nav-link" data-section="lien-he">Liên hệ</a>
+        <a href="#gioi-thieu" class="nav-link" data-section="gioi-thieu" data-i18n="nav_about">Giới thiệu</a>
+        <a href="#kinh-nghiem" class="nav-link" data-section="kinh-nghiem" data-i18n="nav_exp">Kinh nghiệm</a>
+        <a href="#du-an" class="nav-link" data-section="du-an" data-i18n="nav_projects">Dự án</a>
+        <a href="#ky-nang" class="nav-link" data-section="ky-nang" data-i18n="nav_skills">Kỹ năng</a>
+        <a href="#hoc-van" class="nav-link" data-section="hoc-van" data-i18n="nav_edu">Học vấn</a>
+        <a href="#lien-he" class="nav-link" data-section="lien-he" data-i18n="nav_contact">Liên hệ</a>
       </nav>
 
       <div class="nav-actions">
+        <!-- Nút chuyển ngôn ngữ Tiếng Việt / English -->
+        <button class="icon-btn lang-toggle" id="langToggle" type="button" aria-label="Switch to English" title="Switch language (VI / EN)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="langLabel">EN</span>
+        </button>
+
         <!-- Nút chuyển Dark / Light mode -->
         <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ Sáng / Tối">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2605,12 +2630,12 @@
 
   <!-- Menu dropdown cho thiết bị di động -->
   <nav class="mobile-menu" id="mobileMenu" aria-label="Điều hướng di động">
-    <a href="#gioi-thieu" data-section="gioi-thieu">Giới thiệu</a>
-    <a href="#kinh-nghiem" data-section="kinh-nghiem">Kinh nghiệm</a>
-    <a href="#du-an" data-section="du-an">Dự án</a>
-    <a href="#ky-nang" data-section="ky-nang">Kỹ năng &amp; Công cụ</a>
-    <a href="#hoc-van" data-section="hoc-van">Học vấn &amp; Chứng chỉ</a>
-    <a href="#lien-he" data-section="lien-he">Liên hệ</a>
+    <a href="#gioi-thieu" data-section="gioi-thieu" data-i18n="nav_about">Giới thiệu</a>
+    <a href="#kinh-nghiem" data-section="kinh-nghiem" data-i18n="nav_exp">Kinh nghiệm</a>
+    <a href="#du-an" data-section="du-an" data-i18n="nav_projects">Dự án</a>
+    <a href="#ky-nang" data-section="ky-nang" data-i18n="nav_skills_tools">Kỹ năng &amp; Công cụ</a>
+    <a href="#hoc-van" data-section="hoc-van" data-i18n="nav_edu_cert">Học vấn &amp; Chứng chỉ</a>
+    <a href="#lien-he" data-section="lien-he" data-i18n="nav_contact">Liên hệ</a>
   </nav>
 
   <!-- =========================================================
@@ -2634,10 +2659,10 @@
         <div class="hero__content">
           <div class="hero__badge">
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Sẵn sàng cho cơ hội E-commerce Executive</span>
+            <span data-i18n="hero_badge">Sẵn sàng cho cơ hội E-commerce Executive</span>
           </div>
 
-          <p class="hero__greeting">Xin chào, tôi là</p>
+          <p class="hero__greeting" data-i18n="hero_greeting">Xin chào, tôi là</p>
 
           <!-- Tên chính: JS tự tách chữ để tạo hiệu ứng text reveal giữ nguyên dấu tiếng Việt -->
           <h1 class="hero__name" id="heroName" aria-label="NGUYỄN THÀNH HUY">NGUYỄN THÀNH HUY</h1>
@@ -2647,7 +2672,7 @@
             <span class="hero__role" id="typewriterText">E-commerce Executive</span><span class="typewriter-cursor" aria-hidden="true"></span>
           </div>
 
-          <p class="hero__desc">
+          <p class="hero__desc" data-i18n="hero_desc">
             Tập trung vào chuẩn hóa dữ liệu sản phẩm, xây dựng nội dung bán hàng chuẩn chuyển đổi và vận hành mượt mà trên sàn Shopee lẫn website WooCommerce.
           </p>
 
@@ -2658,7 +2683,7 @@
                 <polyline points="7 10 12 15 17 10"/>
                 <line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
-              <span>Tải CV (PDF)</span>
+              <span data-i18n="btn_download_cv">Tải CV (PDF)</span>
             </button>
 
             <a href="#lien-he" class="btn btn-secondary">
@@ -2666,7 +2691,7 @@
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                 <polyline points="22,6 12,13 2,6"/>
               </svg>
-              <span>Liên hệ</span>
+              <span data-i18n="btn_contact">Liên hệ</span>
             </a>
           </div>
 
@@ -2682,7 +2707,7 @@
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                 <circle cx="12" cy="10" r="3"/>
               </svg>
-              <span>Phường Tây Thạnh, TP.HCM</span>
+              <span data-i18n="address">Phường Tây Thạnh, TP.HCM</span>
             </span>
           </div>
         </div>
@@ -2697,7 +2722,7 @@
                 <!-- Placeholder hiển thị khi chưa đặt file avatar.jpg -->
                 <div class="avatar-fallback" id="avatarFallback" aria-hidden="true">
                   <span class="avatar-fallback__initials">NH</span>
-                  <span class="avatar-fallback__hint">Đặt file avatar.jpg tại đây</span>
+                  <span class="avatar-fallback__hint" data-i18n="avatar_hint">Đặt file avatar.jpg tại đây</span>
                 </div>
                 <img
                   src="avatar.jpg"
@@ -2737,8 +2762,8 @@
                 </svg>
               </div>
               <div>
-                <strong>UEH · VB2</strong>
-                <span>Thương mại điện tử</span>
+                <strong data-i18n="badge_edu_top">UEH · VB2</strong>
+                <span data-i18n="badge_edu_sub">Thương mại điện tử</span>
               </div>
             </div>
           </div>
@@ -2747,7 +2772,7 @@
 
       <a href="#gioi-thieu" class="scroll-cue" aria-label="Cuộn xuống phần Giới thiệu">
         <span class="scroll-cue__mouse" aria-hidden="true"></span>
-        <span>Khám phá</span>
+        <span data-i18n="scroll_cue">Khám phá</span>
       </a>
     </section>
 
@@ -2757,13 +2782,13 @@
     <section class="section" id="gioi-thieu">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">Tổng quan</span>
-          <h2 class="section__title">Giới thiệu &amp; Mục tiêu nghề nghiệp</h2>
+          <span class="section__eyebrow" data-i18n="about_eyebrow">Tổng quan</span>
+          <h2 class="section__title" data-i18n="about_title">Giới thiệu &amp; Mục tiêu nghề nghiệp</h2>
         </div>
 
         <div class="about-grid">
           <article class="glass-card about-card reveal">
-            <p class="about-card__quote">
+            <p class="about-card__quote" data-i18n="objective_text">
               Sinh viên năm cuối Văn bằng 2 ngành Thương mại điện tử (UEH), đã có trải nghiệm thực tế phối hợp Marketing xây dựng nội dung sản phẩm (catalogue, video), bảng giá Shopee và tự xây dựng website bán hàng WooCommerce. Mong muốn phát triển ở vị trí E-commerce: vận hành sàn, quản lý dữ liệu sản phẩm và nội dung bán hàng.
             </p>
           </article>
@@ -2778,8 +2803,8 @@
                 </svg>
               </div>
               <div>
-                <h3>Dữ liệu sản phẩm chuẩn hóa</h3>
-                <p>Hệ thống thông số, biến thể, phụ kiện &amp; bảng giá đồng bộ cho website, catalogue và sàn TMĐT.</p>
+                <h3 data-i18n="hl1_title">Dữ liệu sản phẩm chuẩn hóa</h3>
+                <p data-i18n="hl1_desc">Hệ thống thông số, biến thể, phụ kiện &amp; bảng giá đồng bộ cho website, catalogue và sàn TMĐT.</p>
               </div>
             </div>
 
@@ -2791,8 +2816,8 @@
                 </svg>
               </div>
               <div>
-                <h3>Nội dung &amp; Video bán hàng</h3>
-                <p>Viết mô tả sản phẩm, kịch bản video, dựng video CapCut và ứng dụng AI tối ưu quy trình.</p>
+                <h3 data-i18n="hl2_title">Nội dung &amp; Video bán hàng</h3>
+                <p data-i18n="hl2_desc">Viết mô tả sản phẩm, kịch bản video, dựng video CapCut và ứng dụng AI tối ưu quy trình.</p>
               </div>
             </div>
           </div>
@@ -2807,9 +2832,9 @@
     <section class="section section--alt" id="kinh-nghiem">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">Hành trình làm việc</span>
-          <h2 class="section__title">Kinh nghiệm</h2>
-          <p class="section__subtitle">Trải nghiệm thực tế kết nối giữa dữ liệu sản phẩm, đội ngũ Marketing và kênh bán hàng trực tuyến.</p>
+          <span class="section__eyebrow" data-i18n="exp_eyebrow">Hành trình làm việc</span>
+          <h2 class="section__title" data-i18n="exp_title">Kinh nghiệm</h2>
+          <p class="section__subtitle" data-i18n="exp_subtitle">Trải nghiệm thực tế kết nối giữa dữ liệu sản phẩm, đội ngũ Marketing và kênh bán hàng trực tuyến.</p>
         </div>
 
         <div class="timeline" id="experienceTimeline">
@@ -2823,14 +2848,14 @@
             <div class="glass-card timeline__card">
               <div class="timeline__top">
                 <div>
-                  <h3 class="timeline__role">Nhân viên sản phẩm (phối hợp Marketing &amp; kênh online)</h3>
+                  <h3 class="timeline__role" data-i18n="exp_role">Nhân viên sản phẩm (phối hợp Marketing &amp; kênh online)</h3>
                   <p class="timeline__company">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
                       <path d="M9 22v-4h6v4"/>
                       <path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>
                     </svg>
-                    <span>Công ty TNHH SX TM ĐT Nhôm An Lập Phát</span>
+                    <span data-i18n="exp_company">Công ty TNHH SX TM ĐT Nhôm An Lập Phát</span>
                   </p>
                 </div>
                 <span class="timeline__date">
@@ -2840,15 +2865,15 @@
                     <line x1="8" y1="2" x2="8" y2="6"/>
                     <line x1="3" y1="10" x2="21" y2="10"/>
                   </svg>
-                  05/2026 – Hiện tại
+                  <span data-i18n="exp_date">05/2026 – Hiện tại</span>
                 </span>
               </div>
 
               <ul class="detail-list">
-                <li>Chuẩn hóa thông tin sản phẩm (thông số, phụ kiện, biến thể) làm dữ liệu gốc cho website, catalogue và kênh bán hàng online.</li>
-                <li>Phối hợp Marketing xây dựng bảng giá sản phẩm trên Shopee và nội dung catalogue.</li>
-                <li>Viết kịch bản, kiểm duyệt video hướng dẫn lắp ráp dùng làm video sản phẩm.</li>
-                <li>Tra cứu dữ liệu và upload BOM trên SAP.</li>
+                <li data-i18n="exp_b1">Chuẩn hóa thông tin sản phẩm (thông số, phụ kiện, biến thể) làm dữ liệu gốc cho website, catalogue và kênh bán hàng online.</li>
+                <li data-i18n="exp_b2">Phối hợp Marketing xây dựng bảng giá sản phẩm trên Shopee và nội dung catalogue.</li>
+                <li data-i18n="exp_b3">Viết kịch bản, kiểm duyệt video hướng dẫn lắp ráp dùng làm video sản phẩm.</li>
+                <li data-i18n="exp_b4">Tra cứu dữ liệu và upload BOM trên SAP.</li>
               </ul>
             </div>
           </article>
@@ -2862,9 +2887,9 @@
     <section class="section" id="du-an">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">Sản phẩm thực chiến</span>
-          <h2 class="section__title">Dự án</h2>
-          <p class="section__subtitle">Tự tay triển khai trọn vẹn website thương mại điện tử từ cấu trúc danh mục, nội dung SEO đến thanh toán.</p>
+          <span class="section__eyebrow" data-i18n="proj_eyebrow">Sản phẩm thực chiến</span>
+          <h2 class="section__title" data-i18n="proj_title">Dự án</h2>
+          <p class="section__subtitle" data-i18n="proj_subtitle">Tự tay triển khai trọn vẹn website thương mại điện tử từ cấu trúc danh mục, nội dung SEO đến thanh toán.</p>
         </div>
 
         <div class="projects-grid">
@@ -2891,7 +2916,7 @@
                     <div class="mockup-hero-box">
                       <div>
                         <h4>Homie Candle</h4>
-                        <p>Nến thơm &amp; Quà tặng theo dịp</p>
+                        <p data-i18n="mock_sub">Nến thơm &amp; Quà tặng theo dịp</p>
                       </div>
                       <svg class="mockup-candle-svg" viewBox="0 0 64 64" fill="none">
                         <path d="M32 8C28 14 25 18 25 22a7 7 0 0 0 14 0c0-4-3-8-7-14z" fill="#FFD166"/>
@@ -2906,20 +2931,20 @@
                     <div class="mockup-grid">
                       <div class="mockup-tile">
                         <div class="mockup-tile__swatch" style="background:linear-gradient(135deg,#5FD0C4,#1FA39A);"></div>
-                        <span>Thư giãn</span>
+                        <span data-i18n="mock_t1">Thư giãn</span>
                       </div>
                       <div class="mockup-tile">
                         <div class="mockup-tile__swatch" style="background:linear-gradient(135deg,#FFD166,#F4A261);"></div>
-                        <span>Combo quà</span>
+                        <span data-i18n="mock_t2">Combo quà</span>
                       </div>
                       <div class="mockup-tile">
                         <div class="mockup-tile__swatch" style="background:linear-gradient(135deg,#0E3B43,#1D6E73);"></div>
-                        <span>Theo dịp</span>
+                        <span data-i18n="mock_t3">Theo dịp</span>
                       </div>
                     </div>
 
                     <div class="mockup-footer-pills">
-                      <span class="mockup-pill">Biến thể &amp; Combo</span>
+                      <span class="mockup-pill" data-i18n="mock_p1">Biến thể &amp; Combo</span>
                       <span class="mockup-pill">SEO Blog</span>
                       <span class="mockup-pill">VNPay</span>
                     </div>
@@ -2934,15 +2959,15 @@
                     <line x1="2" y1="12" x2="22" y2="12"/>
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                   </svg>
-                  Dự án cá nhân · E-commerce
+                  <span data-i18n="proj_label">Dự án cá nhân · E-commerce</span>
                 </span>
 
-                <h3 class="project-title">Website TMĐT Homie Candle (WordPress/WooCommerce) – homiecandle.id.vn</h3>
+                <h3 class="project-title" data-i18n="proj_card_title">Website TMĐT Homie Candle (WordPress/WooCommerce) – homiecandle.id.vn</h3>
 
                 <ul class="detail-list">
-                  <li>Xây dựng website bán nến thơm: danh mục theo nhu cầu, lọc theo thương hiệu, sản phẩm có biến thể và combo, giỏ hàng, tài khoản khách hàng.</li>
-                  <li>Lên chương trình khuyến mãi theo dịp (Halloween, 20/10), viết blog hướng dẫn và review hỗ trợ SEO.</li>
-                  <li>Kết nối Facebook, Instagram, Google Site Kit; tích hợp cổng thanh toán VNPay.</li>
+                  <li data-i18n="proj_b1">Xây dựng website bán nến thơm: danh mục theo nhu cầu, lọc theo thương hiệu, sản phẩm có biến thể và combo, giỏ hàng, tài khoản khách hàng.</li>
+                  <li data-i18n="proj_b2">Lên chương trình khuyến mãi theo dịp (Halloween, 20/10), viết blog hướng dẫn và review hỗ trợ SEO.</li>
+                  <li data-i18n="proj_b3">Kết nối Facebook, Instagram, Google Site Kit; tích hợp cổng thanh toán VNPay.</li>
                 </ul>
 
                 <div class="project-tags">
@@ -2956,7 +2981,7 @@
 
                 <div class="project-actions">
                   <a href="https://homiecandle.id.vn/wp/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    <span>Xem website</span>
+                    <span data-i18n="btn_visit_web">Xem website</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                       <polyline points="15 3 21 3 21 9"/>
@@ -2978,9 +3003,9 @@
     <section class="section section--alt" id="ky-nang">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">Năng lực chuyên môn</span>
-          <h2 class="section__title">Kỹ năng &amp; Công cụ</h2>
-          <p class="section__subtitle">Kết hợp tư duy dữ liệu, kỹ năng nội dung đa định dạng và bộ công cụ vận hành thương mại điện tử.</p>
+          <span class="section__eyebrow" data-i18n="skills_eyebrow">Năng lực chuyên môn</span>
+          <h2 class="section__title" data-i18n="skills_title">Kỹ năng &amp; Công cụ</h2>
+          <p class="section__subtitle" data-i18n="skills_subtitle">Kết hợp tư duy dữ liệu, kỹ năng nội dung đa định dạng và bộ công cụ vận hành thương mại điện tử.</p>
         </div>
 
         <div class="skills-layout">
@@ -2990,7 +3015,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
               </svg>
-              <span>Kỹ năng chuyên môn &amp; mềm</span>
+              <span data-i18n="skills_subcard">Kỹ năng chuyên môn &amp; mềm</span>
             </h3>
 
             <!-- 4 vòng tròn năng lực chạy từ 0 đến mức -->
@@ -3003,7 +3028,7 @@
                   </svg>
                   <span class="ring-value">0%</span>
                 </div>
-                <span class="ring-label">Dữ liệu &amp; Giá</span>
+                <span class="ring-label" data-i18n="ring_1">Dữ liệu &amp; Giá</span>
               </div>
 
               <div class="ring-item" data-level="85">
@@ -3014,7 +3039,7 @@
                   </svg>
                   <span class="ring-value">0%</span>
                 </div>
-                <span class="ring-label">Content &amp; Video</span>
+                <span class="ring-label" data-i18n="ring_2">Content &amp; Video</span>
               </div>
 
               <div class="ring-item" data-level="82">
@@ -3025,7 +3050,7 @@
                   </svg>
                   <span class="ring-value">0%</span>
                 </div>
-                <span class="ring-label">Web &amp; SEO</span>
+                <span class="ring-label" data-i18n="ring_3">Web &amp; SEO</span>
               </div>
 
               <div class="ring-item" data-level="88">
@@ -3036,7 +3061,7 @@
                   </svg>
                   <span class="ring-value">0%</span>
                 </div>
-                <span class="ring-label">AI &amp; Học nhanh</span>
+                <span class="ring-label" data-i18n="ring_4">AI &amp; Học nhanh</span>
               </div>
             </div>
 
@@ -3044,7 +3069,7 @@
             <div class="skill-bars">
               <div class="skill-item" data-level="90">
                 <div class="skill-item__head">
-                  <span class="skill-item__name">Chuẩn hóa dữ liệu sản phẩm, thông tin giá</span>
+                  <span class="skill-item__name" data-i18n="sk_1">Chuẩn hóa dữ liệu sản phẩm, thông tin giá</span>
                   <span class="skill-item__pct">0%</span>
                 </div>
                 <div class="skill-track"><div class="skill-fill"></div></div>
@@ -3052,7 +3077,7 @@
 
               <div class="skill-item" data-level="86">
                 <div class="skill-item__head">
-                  <span class="skill-item__name">Viết mô tả sản phẩm, kịch bản video</span>
+                  <span class="skill-item__name" data-i18n="sk_2">Viết mô tả sản phẩm, kịch bản video</span>
                   <span class="skill-item__pct">0%</span>
                 </div>
                 <div class="skill-track"><div class="skill-fill"></div></div>
@@ -3060,7 +3085,7 @@
 
               <div class="skill-item" data-level="80">
                 <div class="skill-item__head">
-                  <span class="skill-item__name">Dựng video CapCut</span>
+                  <span class="skill-item__name" data-i18n="sk_3">Dựng video CapCut</span>
                   <span class="skill-item__pct">0%</span>
                 </div>
                 <div class="skill-track"><div class="skill-fill"></div></div>
@@ -3068,7 +3093,7 @@
 
               <div class="skill-item" data-level="85">
                 <div class="skill-item__head">
-                  <span class="skill-item__name">Quản trị WordPress, WooCommerce</span>
+                  <span class="skill-item__name" data-i18n="sk_4">Quản trị WordPress, WooCommerce</span>
                   <span class="skill-item__pct">0%</span>
                 </div>
                 <div class="skill-track"><div class="skill-fill"></div></div>
@@ -3076,7 +3101,7 @@
 
               <div class="skill-item" data-level="76">
                 <div class="skill-item__head">
-                  <span class="skill-item__name">SEO blog cơ bản</span>
+                  <span class="skill-item__name" data-i18n="sk_5">SEO blog cơ bản</span>
                   <span class="skill-item__pct">0%</span>
                 </div>
                 <div class="skill-track"><div class="skill-fill"></div></div>
@@ -3084,7 +3109,7 @@
 
               <div class="skill-item" data-level="88">
                 <div class="skill-item__head">
-                  <span class="skill-item__name">Ứng dụng AI vào content và hình ảnh</span>
+                  <span class="skill-item__name" data-i18n="sk_6">Ứng dụng AI vào content và hình ảnh</span>
                   <span class="skill-item__pct">0%</span>
                 </div>
                 <div class="skill-track"><div class="skill-fill"></div></div>
@@ -3092,7 +3117,7 @@
 
               <div class="skill-item" data-level="92">
                 <div class="skill-item__head">
-                  <span class="skill-item__name">Làm việc nhóm, chủ động, học nhanh</span>
+                  <span class="skill-item__name" data-i18n="sk_7">Làm việc nhóm, chủ động, học nhanh</span>
                   <span class="skill-item__pct">0%</span>
                 </div>
                 <div class="skill-track"><div class="skill-fill"></div></div>
@@ -3106,9 +3131,9 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
               </svg>
-              <span>Công cụ sử dụng</span>
+              <span data-i18n="tools_title">Công cụ sử dụng</span>
             </h3>
-            <p class="tools-note">Rê chuột để xem tương tác — sẵn sàng làm việc ngay với hệ sinh thái số.</p>
+            <p class="tools-note" data-i18n="tools_note">Rê chuột để xem tương tác — sẵn sàng làm việc ngay với hệ sinh thái số.</p>
 
             <div class="chips-grid" id="toolChips">
               <span class="chip"><span class="chip__dot" aria-hidden="true"></span>Shopee</span>
@@ -3123,9 +3148,9 @@
             </div>
 
             <div class="tools-mini-groups">
-              <div class="tools-mini-row"><strong>Sàn &amp; Website:</strong> Shopee, WordPress, WooCommerce</div>
-              <div class="tools-mini-row"><strong>Sáng tạo &amp; Media:</strong> CapCut, Canva, CorelDRAW</div>
-              <div class="tools-mini-row"><strong>Quản trị &amp; AI:</strong> SAP, ChatGPT, Claude</div>
+              <div class="tools-mini-row" data-i18n-html="tg_1"><strong>Sàn &amp; Website:</strong> Shopee, WordPress, WooCommerce</div>
+              <div class="tools-mini-row" data-i18n-html="tg_2"><strong>Sáng tạo &amp; Media:</strong> CapCut, Canva, CorelDRAW</div>
+              <div class="tools-mini-row" data-i18n-html="tg_3"><strong>Quản trị &amp; AI:</strong> SAP, ChatGPT, Claude</div>
             </div>
           </div>
         </div>
@@ -3138,8 +3163,8 @@
     <section class="section" id="hoc-van">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__eyebrow">Nền tảng đào tạo</span>
-          <h2 class="section__title">Học vấn &amp; Chứng chỉ</h2>
+          <span class="section__eyebrow" data-i18n="edu_eyebrow">Nền tảng đào tạo</span>
+          <h2 class="section__title" data-i18n="edu_title">Học vấn &amp; Chứng chỉ</h2>
         </div>
 
         <div class="edu-grid">
@@ -3151,15 +3176,15 @@
               </svg>
             </div>
             <div>
-              <p class="edu-card__eyebrow">Học vấn</p>
-              <h3 class="edu-card__title">Thương mại điện tử – Văn bằng 2</h3>
-              <p class="edu-card__sub">Trường Đại học Kinh tế TP.HCM (UEH)</p>
+              <p class="edu-card__eyebrow" data-i18n="edu_label">Học vấn</p>
+              <h3 class="edu-card__title" data-i18n="edu_degree">Thương mại điện tử – Văn bằng 2</h3>
+              <p class="edu-card__sub" data-i18n="edu_school">Trường Đại học Kinh tế TP.HCM (UEH)</p>
               <span class="edu-card__meta">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10"/>
                   <polyline points="12 6 12 12 16 14"/>
                 </svg>
-                Dự kiến tốt nghiệp: 04/2027
+                <span data-i18n="edu_grad">Dự kiến tốt nghiệp: 04/2027</span>
               </span>
             </div>
           </article>
@@ -3172,7 +3197,7 @@
               </svg>
             </div>
             <div style="flex:1; width:100%;">
-              <p class="edu-card__eyebrow">Chứng chỉ</p>
+              <p class="edu-card__eyebrow" data-i18n="cert_label">Chứng chỉ</p>
               <h3 class="edu-card__title">TOEIC 535</h3>
               <div class="toeic-score">535 <span>/ 990</span></div>
               <div class="toeic-bar" aria-hidden="true">
@@ -3193,16 +3218,16 @@
         <div class="contact-banner reveal">
           <div class="contact-banner__head">
             <div>
-              <span class="section__eyebrow">Kết nối hợp tác</span>
-              <h2>Hãy cùng trao đổi về cơ hội phù hợp</h2>
-              <p>Tôi luôn sẵn sàng trao đổi về vị trí E-commerce Executive, vận hành sàn Shopee và phát triển nội dung website bán hàng.</p>
+              <span class="section__eyebrow" data-i18n="contact_eyebrow">Kết nối hợp tác</span>
+              <h2 data-i18n="contact_heading">Hãy cùng trao đổi về cơ hội phù hợp</h2>
+              <p data-i18n="contact_desc">Tôi luôn sẵn sàng trao đổi về vị trí E-commerce Executive, vận hành sàn Shopee và phát triển nội dung website bán hàng.</p>
             </div>
             <a href="mailto:Thanhhuy462000@gmail.com" class="btn btn-light">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"/>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"/>
               </svg>
-              <span>Gửi email ngay</span>
+              <span data-i18n="btn_send_email">Gửi email ngay</span>
             </a>
           </div>
 
@@ -3222,7 +3247,7 @@
                   </svg>
                 </button>
               </div>
-              <span class="contact-tile__label">Điện thoại</span>
+              <span class="contact-tile__label" data-i18n="lbl_phone">Điện thoại</span>
               <a href="tel:0395240853" class="contact-tile__value">0395240853</a>
             </div>
 
@@ -3256,8 +3281,8 @@
                   </svg>
                 </div>
               </div>
-              <span class="contact-tile__label">Địa chỉ</span>
-              <span class="contact-tile__value">Phường Tây Thạnh, TP.HCM</span>
+              <span class="contact-tile__label" data-i18n="lbl_address">Địa chỉ</span>
+              <span class="contact-tile__value" data-i18n="address">Phường Tây Thạnh, TP.HCM</span>
             </div>
 
             <!-- Website -->
@@ -3285,7 +3310,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>© 2026 <strong>Nguyễn Thành Huy</strong> · E-commerce Executive</span>
-      <span>Nhấn <strong>Ctrl + P</strong> hoặc nút <em>Tải CV (PDF)</em> để xuất bản in A4 gọn gàng.</span>
+      <span data-i18n-html="footer_hint">Nhấn <strong>Ctrl + P</strong> hoặc nút <em>Tải CV (PDF)</em> để xuất bản in A4 gọn gàng.</span>
     </div>
   </footer>
 
@@ -3315,7 +3340,7 @@
         <div class="pcv-contacts">
           <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5FD0C4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0395240853</span>
           <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5FD0C4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Thanhhuy462000@gmail.com</span>
-          <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5FD0C4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Phường Tây Thạnh, TP.HCM</span>
+          <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5FD0C4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="address">Phường Tây Thạnh, TP.HCM</span></span>
           <span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#5FD0C4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>homiecandle.id.vn</span>
         </div>
       </div>
@@ -3325,37 +3350,37 @@
       <!-- Cột chính bên trái -->
       <div>
         <section class="pcv-section">
-          <h2 class="pcv-heading">Mục tiêu nghề nghiệp</h2>
-          <p class="pcv-text">
+          <h2 class="pcv-heading" data-i18n="pcv_obj_heading">Mục tiêu nghề nghiệp</h2>
+          <p class="pcv-text" data-i18n="objective_text">
             Sinh viên năm cuối Văn bằng 2 ngành Thương mại điện tử (UEH), đã có trải nghiệm thực tế phối hợp Marketing xây dựng nội dung sản phẩm (catalogue, video), bảng giá Shopee và tự xây dựng website bán hàng WooCommerce. Mong muốn phát triển ở vị trí E-commerce: vận hành sàn, quản lý dữ liệu sản phẩm và nội dung bán hàng.
           </p>
         </section>
 
         <section class="pcv-section">
-          <h2 class="pcv-heading">Kinh nghiệm làm việc</h2>
+          <h2 class="pcv-heading" data-i18n="pcv_exp_heading">Kinh nghiệm làm việc</h2>
           <div class="pcv-item-head">
-            <span class="pcv-item-title">Nhân viên sản phẩm (phối hợp Marketing &amp; kênh online)</span>
-            <span class="pcv-item-date">05/2026 – Hiện tại</span>
+            <span class="pcv-item-title" data-i18n="exp_role">Nhân viên sản phẩm (phối hợp Marketing &amp; kênh online)</span>
+            <span class="pcv-item-date" data-i18n="exp_date">05/2026 – Hiện tại</span>
           </div>
-          <div class="pcv-item-sub">Công ty TNHH SX TM ĐT Nhôm An Lập Phát</div>
+          <div class="pcv-item-sub" data-i18n="exp_company">Công ty TNHH SX TM ĐT Nhôm An Lập Phát</div>
           <ul class="pcv-list">
-            <li>Chuẩn hóa thông tin sản phẩm (thông số, phụ kiện, biến thể) làm dữ liệu gốc cho website, catalogue và kênh bán hàng online.</li>
-            <li>Phối hợp Marketing xây dựng bảng giá sản phẩm trên Shopee và nội dung catalogue.</li>
-            <li>Viết kịch bản, kiểm duyệt video hướng dẫn lắp ráp dùng làm video sản phẩm.</li>
-            <li>Tra cứu dữ liệu và upload BOM trên SAP.</li>
+            <li data-i18n="exp_b1">Chuẩn hóa thông tin sản phẩm (thông số, phụ kiện, biến thể) làm dữ liệu gốc cho website, catalogue và kênh bán hàng online.</li>
+            <li data-i18n="exp_b2">Phối hợp Marketing xây dựng bảng giá sản phẩm trên Shopee và nội dung catalogue.</li>
+            <li data-i18n="exp_b3">Viết kịch bản, kiểm duyệt video hướng dẫn lắp ráp dùng làm video sản phẩm.</li>
+            <li data-i18n="exp_b4">Tra cứu dữ liệu và upload BOM trên SAP.</li>
           </ul>
         </section>
 
         <section class="pcv-section">
-          <h2 class="pcv-heading">Dự án nổi bật</h2>
+          <h2 class="pcv-heading" data-i18n="pcv_proj_heading">Dự án nổi bật</h2>
           <div class="pcv-item-head">
-            <span class="pcv-item-title">Website TMĐT Homie Candle (WordPress/WooCommerce)</span>
+            <span class="pcv-item-title" data-i18n="pcv_proj_title">Website TMĐT Homie Candle (WordPress/WooCommerce)</span>
             <span class="pcv-item-date">homiecandle.id.vn</span>
           </div>
           <ul class="pcv-list" style="margin-top:5px;">
-            <li>Xây dựng website bán nến thơm: danh mục theo nhu cầu, lọc theo thương hiệu, sản phẩm có biến thể và combo, giỏ hàng, tài khoản khách hàng.</li>
-            <li>Lên chương trình khuyến mãi theo dịp (Halloween, 20/10), viết blog hướng dẫn và review hỗ trợ SEO.</li>
-            <li>Kết nối Facebook, Instagram, Google Site Kit; tích hợp cổng thanh toán VNPay.</li>
+            <li data-i18n="proj_b1">Xây dựng website bán nến thơm: danh mục theo nhu cầu, lọc theo thương hiệu, sản phẩm có biến thể và combo, giỏ hàng, tài khoản khách hàng.</li>
+            <li data-i18n="proj_b2">Lên chương trình khuyến mãi theo dịp (Halloween, 20/10), viết blog hướng dẫn và review hỗ trợ SEO.</li>
+            <li data-i18n="proj_b3">Kết nối Facebook, Instagram, Google Site Kit; tích hợp cổng thanh toán VNPay.</li>
           </ul>
         </section>
       </div>
@@ -3363,20 +3388,20 @@
       <!-- Cột phụ bên phải -->
       <aside>
         <section class="pcv-section pcv-side-box">
-          <h2 class="pcv-heading">Kỹ năng</h2>
+          <h2 class="pcv-heading" data-i18n="nav_skills">Kỹ năng</h2>
           <ul class="pcv-list">
-            <li>Chuẩn hóa dữ liệu sản phẩm, thông tin giá</li>
-            <li>Viết mô tả sản phẩm, kịch bản video</li>
-            <li>Dựng video CapCut</li>
-            <li>Quản trị WordPress, WooCommerce</li>
-            <li>SEO blog cơ bản</li>
-            <li>Ứng dụng AI vào content và hình ảnh</li>
-            <li>Làm việc nhóm, chủ động, học nhanh</li>
+            <li data-i18n="sk_1">Chuẩn hóa dữ liệu sản phẩm, thông tin giá</li>
+            <li data-i18n="sk_2">Viết mô tả sản phẩm, kịch bản video</li>
+            <li data-i18n="sk_3">Dựng video CapCut</li>
+            <li data-i18n="sk_4">Quản trị WordPress, WooCommerce</li>
+            <li data-i18n="sk_5">SEO blog cơ bản</li>
+            <li data-i18n="sk_6">Ứng dụng AI vào content và hình ảnh</li>
+            <li data-i18n="sk_7">Làm việc nhóm, chủ động, học nhanh</li>
           </ul>
         </section>
 
         <section class="pcv-section pcv-side-box">
-          <h2 class="pcv-heading">Công cụ</h2>
+          <h2 class="pcv-heading" data-i18n="pcv_tools_heading">Công cụ</h2>
           <div class="pcv-chips">
             <span class="pcv-chip">Shopee</span>
             <span class="pcv-chip">WordPress</span>
@@ -3391,14 +3416,14 @@
         </section>
 
         <section class="pcv-section pcv-side-box">
-          <h2 class="pcv-heading">Học vấn</h2>
-          <div class="pcv-edu-title">Thương mại điện tử – Văn bằng 2</div>
-          <div class="pcv-edu-sub">Trường Đại học Kinh tế TP.HCM (UEH)</div>
-          <span class="pcv-badge">Dự kiến tốt nghiệp: 04/2027</span>
+          <h2 class="pcv-heading" data-i18n="edu_label">Học vấn</h2>
+          <div class="pcv-edu-title" data-i18n="edu_degree">Thương mại điện tử – Văn bằng 2</div>
+          <div class="pcv-edu-sub" data-i18n="edu_school">Trường Đại học Kinh tế TP.HCM (UEH)</div>
+          <span class="pcv-badge" data-i18n="edu_grad">Dự kiến tốt nghiệp: 04/2027</span>
         </section>
 
         <section class="pcv-section pcv-side-box">
-          <h2 class="pcv-heading">Chứng chỉ</h2>
+          <h2 class="pcv-heading" data-i18n="cert_label">Chứng chỉ</h2>
           <div class="pcv-edu-title">TOEIC 535</div>
         </section>
       </aside>
@@ -3941,32 +3966,200 @@
           e.stopPropagation();
           var text = btn.getAttribute('data-copy');
           if (!text) return;
+          var prefix = currentLang === 'en' ? 'Copied: ' : 'Đã sao chép: ';
 
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
-              showToast('Đã sao chép: ' + text);
+              showToast(prefix + text);
             }).catch(function () {
-              fallbackCopy(text);
+              fallbackCopy(text, prefix);
             });
           } else {
-            fallbackCopy(text);
+            fallbackCopy(text, prefix);
           }
         });
       });
 
-      function fallbackCopy(text) {
+      function fallbackCopy(text, prefix) {
         var input = document.createElement('input');
         input.value = text;
         document.body.appendChild(input);
         input.select();
         try {
           document.execCommand('copy');
-          showToast('Đã sao chép: ' + text);
+          showToast(prefix + text);
         } catch (e) {
-          showToast('Không thể sao chép tự động');
+          showToast(currentLang === 'en' ? 'Unable to copy automatically' : 'Không thể sao chép tự động');
         }
         document.body.removeChild(input);
       }
+
+      /* ---------------------------------------------------------
+         12. CHUYỂN ĐỔI NGÔN NGỮ TIẾNG VIỆT ↔ ENGLISH (LƯU LOCALSTORAGE)
+         Lưu tự động bản gốc tiếng Việt từ HTML để dễ bảo trì 1 nơi
+         --------------------------------------------------------- */
+      var enDict = {
+        nav_about: 'About',
+        nav_exp: 'Experience',
+        nav_projects: 'Projects',
+        nav_skills: 'Skills',
+        nav_skills_tools: 'Skills & Tools',
+        nav_edu: 'Education',
+        nav_edu_cert: 'Education & Certificate',
+        nav_contact: 'Contact',
+        hero_badge: 'Open to E-commerce Executive opportunities',
+        hero_greeting: "Hello, I'm",
+        hero_desc: 'Focused on standardizing product data, crafting conversion-driven sales content, and operating smoothly across Shopee and WooCommerce websites.',
+        btn_download_cv: 'Download CV (PDF)',
+        btn_contact: 'Contact Me',
+        address: 'Tay Thanh Ward, Ho Chi Minh City',
+        avatar_hint: 'Place avatar.jpg here',
+        badge_edu_top: 'UEH · 2nd Degree',
+        badge_edu_sub: 'E-commerce',
+        scroll_cue: 'Scroll',
+        about_eyebrow: 'Overview',
+        about_title: 'About & Career Objective',
+        objective_text: 'Final-year E-commerce (Second Degree) student at UEH with hands-on experience collaborating with Marketing on product content (catalogues, videos), Shopee pricing sheets, and building a WooCommerce online store from scratch. Aspiring to grow in an E-commerce Executive role focused on marketplace operations, product data management, and sales content.',
+        hl1_title: 'Standardized Product Data',
+        hl1_desc: 'Structured specs, variants, accessories & pricing synced across websites, catalogues, and marketplaces.',
+        hl2_title: 'Sales Content & Video',
+        hl2_desc: 'Product descriptions, video scripts, CapCut editing, and AI-assisted content workflows.',
+        exp_eyebrow: 'Career Journey',
+        exp_title: 'Experience',
+        exp_subtitle: 'Hands-on experience bridging product data, Marketing teams, and online sales channels.',
+        exp_role: 'Product Staff (Marketing & Online Channels)',
+        exp_company: 'An Lap Phat Aluminum Co., Ltd.',
+        exp_date: '05/2026 – Present',
+        exp_b1: 'Standardized product information (specs, accessories, variants) as master data for website, catalogue, and online sales channels.',
+        exp_b2: 'Collaborated with Marketing to build Shopee pricing sheets and catalogue content.',
+        exp_b3: 'Wrote scripts and reviewed assembly guide videos used as product videos.',
+        exp_b4: 'Looked up product data and uploaded BOMs in SAP.',
+        proj_eyebrow: 'Featured Work',
+        proj_title: 'Projects',
+        proj_subtitle: 'Independently built and launched an end-to-end e-commerce website from category structure and SEO content to payment integration.',
+        mock_sub: 'Scented Candles & Occasion Gifts',
+        mock_t1: 'Relax',
+        mock_t2: 'Gift Sets',
+        mock_t3: 'Occasions',
+        mock_p1: 'Variants & Combos',
+        proj_label: 'Personal Project · E-commerce',
+        proj_card_title: 'Homie Candle E-commerce Website (WordPress/WooCommerce) – homiecandle.id.vn',
+        proj_b1: 'Built a scented candle online store with need-based categories, brand filters, variable products & combos, shopping cart, and customer accounts.',
+        proj_b2: 'Planned seasonal promotions (Halloween, Oct 20), and wrote tutorial and review blog posts to support SEO.',
+        proj_b3: 'Connected Facebook, Instagram, and Google Site Kit; integrated the VNPay payment gateway.',
+        btn_visit_web: 'Visit Website',
+        skills_eyebrow: 'Core Competencies',
+        skills_title: 'Skills & Tools',
+        skills_subtitle: 'Combining a data-driven mindset, multi-format content skills, and modern e-commerce operations tools.',
+        skills_subcard: 'Technical & Soft Skills',
+        ring_1: 'Data & Pricing',
+        ring_2: 'Content & Video',
+        ring_3: 'Web & SEO',
+        ring_4: 'AI & Agility',
+        sk_1: 'Product data & pricing standardization',
+        sk_2: 'Product copywriting & video scripting',
+        sk_3: 'Video editing with CapCut',
+        sk_4: 'WordPress & WooCommerce administration',
+        sk_5: 'Basic blog SEO',
+        sk_6: 'Applying AI to content and visuals',
+        sk_7: 'Teamwork, proactive mindset & fast learner',
+        tools_title: 'Tools & Platforms',
+        tools_note: 'Hover to interact — ready to contribute across the digital commerce stack.',
+        edu_eyebrow: 'Academic Background',
+        edu_title: 'Education & Certificate',
+        edu_label: 'Education',
+        edu_degree: 'E-commerce – Second Degree',
+        edu_school: 'University of Economics Ho Chi Minh City (UEH)',
+        edu_grad: 'Expected graduation: 04/2027',
+        cert_label: 'Certificate',
+        contact_eyebrow: "Let's Connect",
+        contact_heading: 'Open to discussing the right opportunity',
+        contact_desc: "I'm always glad to discuss E-commerce Executive roles, Shopee marketplace operations, and online store content development.",
+        btn_send_email: 'Send an Email',
+        lbl_phone: 'Phone',
+        lbl_address: 'Location',
+        pcv_obj_heading: 'Career Objective',
+        pcv_exp_heading: 'Work Experience',
+        pcv_proj_heading: 'Featured Project',
+        pcv_proj_title: 'Homie Candle E-commerce Website (WordPress/WooCommerce)',
+        pcv_tools_heading: 'Tools'
+      };
+
+      var enHtmlDict = {
+        tg_1: '<strong>Marketplaces &amp; Web:</strong> Shopee, WordPress, WooCommerce',
+        tg_2: '<strong>Creative &amp; Media:</strong> CapCut, Canva, CorelDRAW',
+        tg_3: '<strong>ERP &amp; AI:</strong> SAP, ChatGPT, Claude',
+        footer_hint: 'Press <strong>Ctrl + P</strong> or click <em>Download CV (PDF)</em> for a clean A4 print layout.'
+      };
+
+      var i18nNodes = Array.from(document.querySelectorAll('[data-i18n]'));
+      var i18nHtmlNodes = Array.from(document.querySelectorAll('[data-i18n-html]'));
+      var langToggle = document.getElementById('langToggle');
+      var langLabel = document.getElementById('langLabel');
+      var currentLang = 'vi';
+
+      // Lưu bản gốc tiếng Việt
+      i18nNodes.forEach(function (el) {
+        el.dataset.viText = el.textContent;
+      });
+      i18nHtmlNodes.forEach(function (el) {
+        el.dataset.viHtml = el.innerHTML;
+      });
+
+      function applyLanguage(lang, notify) {
+        currentLang = lang === 'en' ? 'en' : 'vi';
+        document.documentElement.setAttribute('lang', currentLang);
+
+        i18nNodes.forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (currentLang === 'en' && enDict[key] !== undefined) {
+            el.textContent = enDict[key];
+          } else {
+            el.textContent = el.dataset.viText;
+          }
+        });
+
+        i18nHtmlNodes.forEach(function (el) {
+          var key = el.getAttribute('data-i18n-html');
+          if (currentLang === 'en' && enHtmlDict[key] !== undefined) {
+            el.innerHTML = enHtmlDict[key];
+          } else {
+            el.innerHTML = el.dataset.viHtml;
+          }
+        });
+
+        if (langLabel) langLabel.textContent = currentLang === 'en' ? 'VI' : 'EN';
+        if (langToggle) {
+          langToggle.setAttribute('aria-label', currentLang === 'en' ? 'Chuyển sang Tiếng Việt' : 'Switch to English');
+          langToggle.setAttribute('title', currentLang === 'en' ? 'Chuyển sang Tiếng Việt' : 'Switch to English');
+        }
+        if (backToTop) {
+          backToTop.setAttribute('aria-label', currentLang === 'en' ? 'Back to top' : 'Lên đầu trang');
+          backToTop.setAttribute('title', currentLang === 'en' ? 'Back to top' : 'Lên đầu trang');
+        }
+
+        try {
+          localStorage.setItem('nth-lang', currentLang);
+        } catch (e) {}
+
+        if (notify) {
+          showToast(currentLang === 'en' ? 'Switched to English' : 'Đã chuyển sang Tiếng Việt');
+        }
+      }
+
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          applyLanguage(currentLang === 'en' ? 'vi' : 'en', true);
+        });
+      }
+
+      // Khôi phục ngôn ngữ đã chọn trước đó (nếu có)
+      try {
+        var savedLang = localStorage.getItem('nth-lang');
+        if (savedLang === 'en') {
+          applyLanguage('en', false);
+        }
+      } catch (e) {}
     })();
   </script>
 </body>
